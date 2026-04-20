@@ -38,24 +38,16 @@ DNS delegation: NS records in Cloudflare point the subdomain to the Route53 host
 
 ## 1. Install Terraform
 
-```bash
-wget -O - https://apt.releases.hashicorp.com/gpg | sudo gpg --dearmor -o /usr/share/keyrings/hashicorp-archive-keyring.gpg
-
-echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] \
-https://apt.releases.hashicorp.com $(lsb_release -cs) main" | \
-sudo tee /etc/apt/sources.list.d/hashicorp.list
-
-sudo apt update && sudo apt install terraform -y
-
-terraform -version
-```
+[Teraform](https://developer.hashicorp.com/terraform/install)
 
 ---
 
 ## 2. Install and configure AWS CLI
 
+[AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html)
+
 ```bash
-sudo apt install awscli -y
+aws login
 aws configure
 ```
 
@@ -74,6 +66,8 @@ Default output format: json
 ```bash
 ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519
 ```
+
+or use an existing one.
 
 ---
 
@@ -130,7 +124,6 @@ backend "s3" {
 
 ```bash
 cp terraform.tfvars.example terraform.tfvars
-nano terraform.tfvars
 ```
 
 | Variable | Where to find it |
